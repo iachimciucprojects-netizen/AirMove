@@ -12,7 +12,7 @@
 
 ## Quick start
 
-1. Clone the repository and open it in Android Studio. Use JDK 17 and install the Android SDK 34, NDK, and CMake components the project requests.
+1. Clone the repository and open it in Android Studio. Install the Android SDK 34, NDK, and CMake components the project requests. The Gradle daemon is configured for JetBrains JDK 21; the app itself compiles with Java 17 source and target compatibility.
 2. Build and run the app on a paired Wear OS watch from Android Studio. If ADB is already connected to the watch, you can also install a debug build from the terminal:
 
 ```sh
