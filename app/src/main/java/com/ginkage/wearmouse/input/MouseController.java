@@ -69,7 +69,7 @@ public class MouseController {
     private final HidDataSender hidDataSender;
     private final MouseSensorListener sensorListener;
     private final SensorServiceConnection connection;
-    private final FlickClickDetector flickDetector;
+    private final PinchDetector flickDetector;
     private final PalmFlipDetector palmDetector;
     private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -87,7 +87,7 @@ public class MouseController {
         this.hidDataSender = HidDataSender.getInstance();
         this.sensorListener = new MouseSensorListener(hidDataSender);
         this.connection = new SensorServiceConnection(context, this::onServiceConnected);
-        this.flickDetector = new FlickClickDetector(
+        this.flickDetector = new PinchDetector(
                         context,
                         this::onPinch);
         this.palmDetector =

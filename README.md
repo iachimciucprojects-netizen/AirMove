@@ -38,7 +38,7 @@ The watch needs Wear OS 3+ (Android 11+) and Bluetooth HID Device support. The c
 | Rotate the crown | Scroll |
 | Hold the mouse icon | Pause or resume Air Move so you can switch back to your computer’s mouse |
 
-Gestures can be remapped. Air Move remembers the last computer and can reconnect when you reopen it. **Pinch-to-click is experimental**; tap to click is the default. A built-in recorder helps collect local gesture samples.
+Gestures can be remapped. Air Move remembers the last computer and can reconnect when you reopen it. **Pinch-to-click is experimental**; tap to click is the default. Pinches are recognised on the watch by a small gradient-boosted model over accelerometer and gyroscope data (no internet needed); it currently catches about half of deliberate pinches. A built-in recorder and pinch test collect local samples to retrain it with [tools/train_pinch3.py](tools/train_pinch3.py).
 
 On macOS, if Bluetooth pairing switches the microphone or speakers to the watch, run `swift mac-audio-back.swift` to switch back to your built-in devices.
 

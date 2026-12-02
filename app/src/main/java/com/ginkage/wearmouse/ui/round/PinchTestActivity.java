@@ -20,7 +20,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import com.ginkage.wearmouse.input.FlickClickDetector;
+import com.ginkage.wearmouse.input.PinchDetector;
 
 /**
  * Pinch test that logs our mistakes. The current detector runs; on each detection the watch buzzes
@@ -35,7 +35,7 @@ public class PinchTestActivity extends Activity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SensorLog log;
-    private FlickClickDetector detector;
+    private PinchDetector detector;
     private Vibrator vibrator;
     private TextView status;
     private TextView counts;
@@ -89,7 +89,7 @@ public class PinchTestActivity extends Activity {
             status.setText("Ошибка записи");
             return;
         }
-        detector = new FlickClickDetector(this, start -> handler.post(this::onDetect));
+        detector = new PinchDetector(this, start -> handler.post(this::onDetect));
         detector.start();
         updateCounts();
     }
