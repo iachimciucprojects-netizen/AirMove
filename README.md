@@ -6,11 +6,15 @@
 
 **Turn your Wear OS watch into a Bluetooth air mouse and presentation remote.** Point your wrist to move the cursor, tap the watch to click, or turn your palm to drag. Your computer sees a standard Bluetooth mouse and keyboard, so there’s no companion app to install.
 
-[**Quick start**](#quick-start) · [**Report your setup**](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) · [**Star on GitHub**](https://github.com/iachimciucprojects-netizen/AirMove)
+[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.0.apk) · [**Quick start**](#quick-start) · [**Report your setup**](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) · [**Star on GitHub**](https://github.com/iachimciucprojects-netizen/AirMove)
 
 **Tested setup:** TicWatch Pro 5 (Wear OS 4) + MacBook Pro. Other watch and computer combinations welcome.
 
 ## Quick start
+
+**Easiest:** [download AirMove-1.0.0.apk](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.0.apk) (13.6 MB), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run `adb install -r AirMove-1.0.0.apk`. No computer? Install it from your phone with an app such as Wear Installer or Bugjaeger. Then go to step 3.
+
+**From source:**
 
 1. Clone the repository and open it in Android Studio. Install the Android SDK 34, NDK, and CMake components the project requests. The Gradle daemon is configured for JetBrains JDK 21; the app itself compiles with Java 17 source and target compatibility.
 2. Build and run the app on a paired Wear OS watch from Android Studio. If ADB is already connected to the watch, you can also install a debug build from the terminal:
