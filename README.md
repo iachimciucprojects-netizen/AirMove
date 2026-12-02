@@ -1,59 +1,53 @@
+<p align="center">
+  <img src="docs/air-move-banner.svg" width="960" alt="Air Move: Your wrist is the mouse. Point. Click. Present.">
+</p>
+
 # Air Move
 
-Turn a Wear OS watch into a Bluetooth air mouse and presentation remote for your computer.
-Point with your wrist to move the cursor, tap the watch to click, and turn your palm to drag
-or switch slides. No software is needed on the computer: the watch pairs as a regular
-Bluetooth mouse and keyboard (Mac, Windows, Linux, Chrome OS, Android TV).
+**Turn your Wear OS watch into a Bluetooth air mouse and presentation remote.** Point your wrist to move the cursor, tap the watch to click, or turn your palm to drag. Your computer sees a standard Bluetooth mouse and keyboard, so there’s no companion app to install.
 
-Tested on a TicWatch Pro 5 (Wear OS 4) with a MacBook Pro.
+[**Quick start**](#quick-start) · [**Report your setup**](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) · [**Star on GitHub**](https://github.com/iachimciucprojects-netizen/AirMove)
 
-## Features
+**Tested setup:** TicWatch Pro 5 (Wear OS 4) + MacBook Pro. Other watch and computer combinations welcome.
 
-- **Air mouse**: the cursor follows your wrist, with adjustable sensitivity and smoothing.
-- **Round main screen**: the ring lights up when a computer is connected; the mouse in the
-  middle is the click pad. It turns dark while pressed, while off, or while dragging.
-- **On / off**: press and hold the mouse to switch the watch off and use your computer's own
-  mouse; hold again to switch it back on.
-- **Clicks**: tap = left click, double tap = double click. Every gesture can be remapped
-  (left/right/middle click, double click, drag, arrow keys, space, enter, escape, pause).
-- **Drag with the wrist only**: turn your palm up and back to grab (left button held), move
-  your hand, turn the palm again to drop.
-- **Slides**: hold the palm up for about a second = previous slide; pinch with the palm up =
-  next slide.
-- **Rotating crown** scrolls.
-- **Auto-reconnect** to the last computer; the connection stays alive with the screen off.
-- **Pinch to click (experimental)**, plus a data recording screen (guided pinch scenarios,
-  no-pinch scenarios and an error test) to collect data for training a pinch detector.
-- **First-run intro** explaining how to connect, click and switch slides.
+## Quick start
 
-## Getting started
+1. Clone the repository and open it in Android Studio. Use JDK 17 and install the Android SDK 34, NDK, and CMake components the project requests.
+2. Build and run the app on a paired Wear OS watch from Android Studio. If ADB is already connected to the watch, you can also install a debug build from the terminal:
 
-1. Build and install the app on the watch (Android Studio, or `./gradlew assembleDebug` and
-   `adb install`).
-2. Open the app, tap the devices icon at the top, and pair your computer from the watch
-   (keep the computer's Bluetooth settings open).
-3. Next time, just open the app: it reconnects to the last computer on its own.
-4. Use the gear at the bottom for settings and gesture actions.
+```sh
+git clone https://github.com/iachimciucprojects-netizen/AirMove.git
+cd AirMove
+sh ./gradlew :app:installDebug
+```
 
-macOS tip: when the watch connects, macOS may switch its microphone and speakers to the
-watch. Run `swift mac-audio-back.swift` to switch back to the built-in devices.
+3. Open **Air Move** on the watch. Tap the devices icon, leave Bluetooth settings open on your computer, and pair from the watch.
+4. Point your wrist to move the cursor and tap the watch face to click.
 
-## Source code
+The watch needs Wear OS 3+ (Android 11+) and Bluetooth HID Device support. The current build targets `armeabi-v7a`; watches that cannot run 32-bit ARM apps are not supported by this build.
 
-- `bluetooth/`: HID device emulation (report descriptor, Bluetooth HID Device API).
-- `input/`: mouse and keyboard input, gesture detectors (palm flip, pinch), settings.
-- `sensors/`: orientation tracking used for the cursor.
-- `ui/round/`: round main screen, settings, intro and data recording screens.
-- `tools/`: Python scripts to load recordings and train a pinch detector.
+## Controls
 
-## Requirements
+| Gesture | Action |
+| --- | --- |
+| Point your wrist | Move the cursor; adjust sensitivity and smoothing in settings |
+| Tap / double-tap the watch | Left-click / double-click by default |
+| Turn your palm up and back | Grab; repeat to drop |
+| Hold your palm up briefly | Previous slide |
+| Pinch with your palm up | Next slide |
+| Rotate the crown | Scroll |
+| Hold the mouse icon | Pause or resume Air Move so you can switch back to your computer’s mouse |
 
-Wear OS 3 or newer (Android 11+, minSdk 30) with Bluetooth HID Device support.
+Gestures can be remapped. Air Move remembers the last computer and can reconnect when you reopen it. **Pinch-to-click is experimental**; tap to click is the default. A built-in recorder helps collect local gesture samples.
 
-## Privacy
+On macOS, if Bluetooth pairing switches the microphone or speakers to the watch, run `swift mac-audio-back.swift` to switch back to your built-in devices.
 
-Air Move sends nothing anywhere. Sensor recordings stay on the watch until you copy them off.
+## Help test Air Move
 
-## License and credits
+If it works on your setup, a star helps other Wear OS users find it. To report what works or what doesn’t, [open an issue](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) with your watch model, Wear OS version, computer OS, and the gestures you tested.
 
-Apache License 2.0, see [LICENSE](LICENSE). Built on the original WearMouse by Ivan Podogov.
+## Source, privacy, and credits
+
+- Watch code: [app/](app/) · Gesture training tools: [tools/](tools/)
+- Sensor recordings stay on the watch until you copy them. See [PRIVACY.md](PRIVACY.md).
+- [Apache License 2.0](LICENSE). Built on [WearMouse](https://github.com/ginkage/wearmouse) by Ivan Podogov.
