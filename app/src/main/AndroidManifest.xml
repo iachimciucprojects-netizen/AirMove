@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2018 Google LLC All Rights Reserved.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+            android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+            android:name=".WearMouseApp"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Purple"
+            android:icon="@drawable/ic_launcher"
+            android:allowBackup="false"
+            android:dataExtractionRules="@xml/data_extraction_rules"
+            tools:ignore="DataExtractionRules,GoogleAppIndexingWarning"
+            >
+
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <uses-library android:name="com.google.android.wearable" android:required="false" />
+
+        <service android:name=".sensors.SensorService" />
+
+        <service android:name=".ui.devices.NotificationService"
+            android:foregroundServiceType="connectedDevice" />
+
+        <activity
+            android:name="android.support.wearable.preference.WearablePreferenceActivity"
+            android:exported="true"
+            />
+
+        <activity
+                android:name=".ui.devices.WelcomeActivity"
+                android:exported="true"
+                android:launchMode="singleTop"
+                android:theme="@style/Theme.App.Starting" >
+        </activity>
+
+        <activity
+            android:name=".ui.round.RoundMouseActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Purple">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.round.IntroActivity" android:exported="false" />
+        <activity android:name=".ui.round.DataCollectActivity" android:exported="false" />
+        <activity android:name=".ui.round.PinchTestActivity" android:exported="false" />
+        <activity
+            android:name=".ui.round.PinchRecordActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Purple" />
+
+        <activity
+            android:name=".ui.round.RoundSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Purple" />
+
+        <activity
+            android:name=".ui.devices.BluetoothStateActivity"
+            android:exported="true"
+            />
+
+        <activity
+            android:name=".ui.input.InputActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Purple.Modal"
+            />
+
+        <activity
+            android:name=".ui.input.CalibrationActivity"
+            android:exported="true"
+            />
+
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="true"
+            />
+
+    </application>
+</manifest>
