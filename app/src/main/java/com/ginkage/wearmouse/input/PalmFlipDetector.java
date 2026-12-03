@@ -23,9 +23,9 @@ public class PalmFlipDetector implements SensorEventListener {
     /** Below this Z the watch counts as tilted away from pointing: cursor pauses. */
     private static final float TILT_Z = 3f;
     /** Below this Z the palm counts as facing up. */
-    private static final float PALM_UP_Z = -5f;
+    private static final float PALM_UP_Z = -1.5f;
     /** Above this Z the hand is back in pointing position. */
-    private static final float BACK_Z = 5f;
+    private static final float BACK_Z = 4f;
     /** A flip that takes longer than this (start of tilt to return) is ignored. */
     private static final long MAX_FLIP_MS = 3000;
     /** Holding palm up at least this long means "previous". */
@@ -49,6 +49,7 @@ public class PalmFlipDetector implements SensorEventListener {
     private long palmUpEnd;
     private volatile boolean palmUpNow;
     private boolean consumed;
+    private float minZ;
 
     /** True while the palm is facing up right now. */
     boolean isPalmUp() {
@@ -97,11 +98,13 @@ public class PalmFlipDetector implements SensorEventListener {
                 tiltStart = now;
                 palmUpStart = -1;
                 consumed = false;
+                minZ = z;
                 listener.onTilt(true);
             }
             return;
         }
 
+        minZ = Math.min(minZ, z);
         if (z < PALM_UP_Z) {
             if (palmUpStart < 0) {
                 palmUpStart = now;
@@ -117,6 +120,9 @@ public class PalmFlipDetector implements SensorEventListener {
                 Log.d(TAG, (next ? "next" : "previous") + " slide, palm up "
                         + (palmUpEnd - palmUpStart) + " ms");
                 listener.onSlide(next);
+            } else {
+                Log.d(TAG, "turn ignored: lowest z=" + String.format("%.1f", minZ)
+                        + " (needs < " + PALM_UP_Z + "), took " + (now - tiltStart) + " ms");
             }
             palmUpStart = -1;
         }

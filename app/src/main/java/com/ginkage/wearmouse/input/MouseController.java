@@ -85,6 +85,7 @@ public class MouseController {
         this.ui = checkNotNull(ui);
         this.settings = new SettingsUtil(context);
         this.hidDataSender = HidDataSender.getInstance();
+        this.vibrator = context.getSystemService(android.os.Vibrator.class);
         this.sensorListener = new MouseSensorListener(hidDataSender);
         this.connection = new SensorServiceConnection(context, this::onServiceConnected);
         this.flickDetector = new PinchDetector(
@@ -105,6 +106,7 @@ public class MouseController {
                                 if (userPaused) {
                                     return;
                                 }
+                                buzz();
                                 perform(settings.getInt(next
                                         ? SettingsUtil.PALM_FLIP_ACTION
                                         : SettingsUtil.PALM_HOLD_ACTION));
@@ -262,6 +264,16 @@ public class MouseController {
 
     public void touchUp() {
         sensorListener.releaseTapFreeze();
+    }
+
+    private final android.os.Vibrator vibrator;
+
+    /** Short buzz so the wearer feels that a wrist gesture was recognised. */
+    private void buzz() {
+        if (vibrator != null) {
+            vibrator.vibrate(android.os.VibrationEffect.createOneShot(40,
+                    android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+        }
     }
 
     /** Runs a {@link MouseAction}. */
