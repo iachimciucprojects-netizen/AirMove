@@ -18,8 +18,8 @@ import com.ginkage.wearmouse.input.FlickClickDetector
 import com.ginkage.wearmouse.input.PinchDetector
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.BG
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.DIM
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE_LIGHT
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.AMBER
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SAGE
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SURFACE
 
 /**
@@ -59,13 +59,13 @@ class PinchTestActivity : Activity() {
 
         status = text("Щипайте как обычно", 15f, Color.WHITE, true)
         col.addView(status)
-        counts = text("", 12f, PURPLE_LIGHT, false)
+        counts = text("", 12f, SAGE, false)
         counts.setPadding(0, dp(4), 0, dp(8))
         col.addView(counts)
 
         ask = LinearLayout(this)
         ask.gravity = Gravity.CENTER
-        ask.addView(button("✓ Да", PURPLE) { answer(true) }, btnLp(dp(70)))
+        ask.addView(button("✓ Да", AMBER) { answer(true) }, btnLp(dp(70)))
         ask.addView(button("✗ Нет", SURFACE) { answer(false) }, btnLp(dp(70)))
         ask.visibility = View.INVISIBLE
         col.addView(ask)

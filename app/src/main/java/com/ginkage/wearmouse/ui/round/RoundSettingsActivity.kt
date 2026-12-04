@@ -21,8 +21,8 @@ import com.ginkage.wearmouse.input.SettingsUtil.SettingKey
 import com.ginkage.wearmouse.ui.devices.WelcomeActivity
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.BG
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.DIM
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE_LIGHT
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.AMBER
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SAGE
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SURFACE
 
 /** Settings in pill-shaped rows, with sub-pages for gestures and action choices. */
@@ -143,13 +143,13 @@ class RoundSettingsActivity : Activity() {
     }
 
     private fun title(t: String) {
-        val v = text(t, 20f, Color.rgb(237, 233, 254), true)
+        val v = text(t, 20f, RoundMouseActivity.TITLE, true)
         v.setPadding(0, 0, 0, dp(6))
         col.addView(v)
     }
 
     private fun caption(t: String) {
-        val v = text(t, 14f, PURPLE_LIGHT, false)
+        val v = text(t, 14f, SAGE, false)
         v.setPadding(0, dp(10), 0, dp(4))
         col.addView(v)
     }
@@ -190,8 +190,8 @@ class RoundSettingsActivity : Activity() {
         val d = View(this)
         val g = GradientDrawable()
         g.shape = GradientDrawable.OVAL
-        g.setStroke(dp(2), if (on) PURPLE_LIGHT else Color.WHITE)
-        g.setColor(if (on) PURPLE_LIGHT else Color.TRANSPARENT)
+        g.setStroke(dp(2), if (on) AMBER else Color.WHITE)
+        g.setColor(if (on) AMBER else Color.TRANSPARENT)
         d.background = g
         d.layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
         return d
@@ -216,7 +216,7 @@ class RoundSettingsActivity : Activity() {
         r.background = pill(SURFACE)
         val t = text(label, 15f, Color.WHITE, true)
         t.gravity = Gravity.START
-        val v = text(MouseAction.label(settings.getInt(key)), 13f, PURPLE_LIGHT, false)
+        val v = text(MouseAction.label(settings.getInt(key)), 13f, SAGE, false)
         v.gravity = Gravity.START
         r.addView(t)
         r.addView(v)
@@ -236,7 +236,7 @@ class RoundSettingsActivity : Activity() {
         t.gravity = Gravity.START
         r.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
         val sw = View(this)
-        sw.background = pill(if (on) PURPLE else DIM)
+        sw.background = pill(if (on) AMBER else DIM)
         r.addView(sw, LinearLayout.LayoutParams(dp(34), dp(18)))
         r.setOnClickListener {
             settings.setBoolean(key, !settings.getBoolean(key))
@@ -261,7 +261,7 @@ class RoundSettingsActivity : Activity() {
         for (i in min + 1..max + (if (min == 0) 0 else 1)) {
             val seg = View(this)
             val on = if (min == 0) i <= v else i - 1 <= v
-            seg.background = pillRadius(if (on) PURPLE_LIGHT else DIM, dp(3))
+            seg.background = pillRadius(if (on) AMBER else DIM, dp(3))
             val lp = LinearLayout.LayoutParams(0, dp(6), 1f)
             lp.leftMargin = dp(2)
             lp.rightMargin = dp(2)

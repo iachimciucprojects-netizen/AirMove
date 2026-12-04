@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WristEyes palette: overrides the grey/black colors of the wearable support library. -->
+<!-- Shared palette of WristEyes, DropBuddy and Air Move: amber and sage on black. -->
 <resources>
-    <color name="purple">#6C63FF</color>
-    <color name="purple_light">#8B7CFF</color>
-    <color name="lavender">#968CDC</color>
-    <color name="lavender_pale">#EDE9FE</color>
-    <color name="purple_bg">#140F32</color>
-    <color name="purple_surface">#2E226E</color>
+    <color name="amber">#E8A54B</color>
+    <color name="sage">#A3AD85</color>
+    <color name="cream">#EEEBDD</color>
+    <color name="app_bg">#000000</color>
+    <color name="surface">#20231A</color>
 
-    <color name="black">@color/purple_bg</color>
-    <color name="grey">@color/purple</color>
-    <color name="dark_grey">@color/lavender_pale</color>
-    <color name="btn_colored_background_material">@color/purple</color>
+    <!-- Names still used by older drawables. -->
+    <color name="black">@color/app_bg</color>
+    <color name="grey">@color/amber</color>
+    <color name="dark_grey">@color/cream</color>
+    <color name="lavender_pale">@color/cream</color>
+    <color name="purple_surface">@color/surface</color>
 </resources>

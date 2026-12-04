@@ -38,7 +38,7 @@
     <application
             android:name=".WearMouseApp"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Purple"
+            android:theme="@style/Theme.AirMove"
             android:icon="@drawable/ic_launcher"
             android:allowBackup="false"
             android:dataExtractionRules="@xml/data_extraction_rules"
@@ -57,24 +57,24 @@
                 android:name=".ui.devices.WelcomeActivity"
                 android:exported="true"
                 android:launchMode="singleTop"
-                android:theme="@style/Theme.Purple" >
+                android:theme="@style/Theme.AirMove" >
         </activity>
 
         <activity
             android:name=".ui.devices.AvailableDevicesActivity"
             android:exported="false"
-            android:theme="@style/Theme.Purple" />
+            android:theme="@style/Theme.AirMove" />
 
         <activity
             android:name=".ui.devices.AboutActivity"
             android:exported="false"
-            android:theme="@style/Theme.Purple" />
+            android:theme="@style/Theme.AirMove" />
 
         <activity
             android:name=".ui.round.RoundMouseActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.Purple">
+            android:theme="@style/Theme.AirMove">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -87,17 +87,17 @@
         <activity
             android:name=".ui.round.PinchRecordActivity"
             android:exported="false"
-            android:theme="@style/Theme.Purple" />
+            android:theme="@style/Theme.AirMove" />
 
         <activity
             android:name=".ui.round.RoundSettingsActivity"
             android:exported="false"
-            android:theme="@style/Theme.Purple" />
+            android:theme="@style/Theme.AirMove" />
 
         <activity
             android:name=".ui.devices.BluetoothStateActivity"
             android:exported="false"
-            android:theme="@style/Theme.Purple" />
+            android:theme="@style/Theme.AirMove" />
 
     </application>
 </manifest>

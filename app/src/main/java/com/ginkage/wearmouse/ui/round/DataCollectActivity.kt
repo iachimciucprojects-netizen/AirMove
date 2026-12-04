@@ -12,7 +12,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.BG
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE_LIGHT
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SAGE
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SURFACE
 
 /** The recording checklist: pinch test (logs our errors) plus every scenario with its count. */
@@ -45,7 +45,7 @@ class DataCollectActivity : Activity() {
 
     private fun render() {
         col.removeAllViews()
-        col.addView(text("Запись данных", 18f, Color.rgb(237, 233, 254), true))
+        col.addView(text("Запись данных", 18f, RoundMouseActivity.TITLE, true))
         caption("Наши ошибки")
         row(
             "🧪  Тест щипка",
@@ -69,7 +69,7 @@ class DataCollectActivity : Activity() {
     }
 
     private fun caption(s: String) {
-        val v = text(s, 13f, PURPLE_LIGHT, false)
+        val v = text(s, 13f, SAGE, false)
         v.setPadding(0, dp(10), 0, dp(2))
         col.addView(v)
     }
@@ -84,7 +84,7 @@ class DataCollectActivity : Activity() {
         r.background = d
         val a = text(title, 14f, Color.WHITE, true)
         a.gravity = Gravity.START
-        val c = text(sub, 12f, PURPLE_LIGHT, false)
+        val c = text(sub, 12f, SAGE, false)
         c.gravity = Gravity.START
         r.addView(a)
         r.addView(c)

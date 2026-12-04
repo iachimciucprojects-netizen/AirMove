@@ -16,12 +16,12 @@ import android.widget.TextView
 
 /** Colours shared with the round mouse/settings screens. */
 internal object DeviceColors {
-    val PURPLE = Color.rgb(108, 99, 255)
-    val PURPLE_LIGHT = Color.rgb(139, 124, 255)
-    val BG = Color.rgb(20, 15, 50)
-    val SURFACE = Color.rgb(46, 34, 110)
-    val DIM = Color.rgb(90, 84, 130)
-    val TITLE = Color.rgb(237, 233, 254)
+    val AMBER = Color.rgb(232, 165, 75)
+    val SAGE = Color.rgb(163, 173, 133)
+    val BG = Color.BLACK
+    val SURFACE = Color.rgb(32, 35, 26)
+    val DIM = Color.rgb(74, 80, 62)
+    val TITLE = Color.rgb(238, 235, 221)
 }
 
 /** Scrollable centred column of pill rows, laid out for the round screen like RoundSettingsActivity. */
@@ -49,7 +49,7 @@ internal class RoundColumn(private val activity: Activity) {
         column.addView(v)
     }
 
-    fun caption(t: String, color: Int = DeviceColors.PURPLE_LIGHT) {
+    fun caption(t: String, color: Int = DeviceColors.SAGE) {
         val v = text(t, 14f, color, bold = false)
         v.setPadding(0, dp(10), 0, dp(4))
         column.addView(v)
@@ -79,7 +79,7 @@ internal class RoundColumn(private val activity: Activity) {
         t.gravity = Gravity.START
         r.addView(t)
         if (summary != null) {
-            val s = text(summary, 13f, DeviceColors.PURPLE_LIGHT, bold = false)
+            val s = text(summary, 13f, DeviceColors.SAGE, bold = false)
             s.gravity = Gravity.START
             r.addView(s)
         }

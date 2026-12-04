@@ -14,8 +14,8 @@ import android.widget.TextView
 import com.ginkage.wearmouse.input.SettingsUtil
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.BG
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.DIM
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE_LIGHT
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.AMBER
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SAGE
 
 /** Short how-to: connecting, clicking, slides. Shown once on first launch and from settings. */
 class IntroActivity : Activity() {
@@ -44,7 +44,7 @@ class IntroActivity : Activity() {
     private fun render() {
         col.removeAllViews()
         val (heading, bodyText) = PAGES[page]
-        col.addView(text(heading, 16f, Color.rgb(237, 233, 254), true))
+        col.addView(text(heading, 16f, RoundMouseActivity.TITLE, true))
         val body = text(bodyText, 12f, Color.WHITE, false)
         body.setLineSpacing(dp(1).toFloat(), 1f)
         body.setPadding(0, dp(8), 0, dp(10))
@@ -56,7 +56,7 @@ class IntroActivity : Activity() {
             val d = View(this)
             val g = GradientDrawable()
             g.shape = GradientDrawable.OVAL
-            g.setColor(if (i == page) PURPLE_LIGHT else DIM)
+            g.setColor(if (i == page) AMBER else DIM)
             d.background = g
             val lp = LinearLayout.LayoutParams(dp(7), dp(7))
             lp.leftMargin = dp(4)
@@ -69,7 +69,7 @@ class IntroActivity : Activity() {
         val next = text(if (last) "Готово" else "›", if (last) 16f else 28f, Color.WHITE, true)
         val bg = GradientDrawable()
         bg.cornerRadius = dp(30).toFloat()
-        bg.setColor(PURPLE)
+        bg.setColor(AMBER)
         next.background = bg
         next.setOnClickListener {
             if (last) {

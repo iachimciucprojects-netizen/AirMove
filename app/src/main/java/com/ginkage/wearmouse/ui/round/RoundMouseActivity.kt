@@ -113,7 +113,7 @@ class RoundMouseActivity : Activity() {
         val size = resources.displayMetrics.widthPixels
         val icon = size / 9
 
-        val devices = icon(R.drawable.ic_round_devices, DIM)
+        val devices = icon(R.drawable.ic_round_devices, SAGE)
         var lp = FrameLayout.LayoutParams(
             icon * 2, icon * 2, Gravity.CENTER_HORIZONTAL or Gravity.TOP
         )
@@ -123,7 +123,7 @@ class RoundMouseActivity : Activity() {
         devices.contentDescription = "Устройства"
         root.addView(devices, lp)
 
-        val gear = icon(R.drawable.ic_round_settings, DIM)
+        val gear = icon(R.drawable.ic_round_settings, SAGE)
         lp = FrameLayout.LayoutParams(
             icon * 2, icon * 2, Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
         )
@@ -142,7 +142,7 @@ class RoundMouseActivity : Activity() {
         root.addView(mouse, lp)
 
         status = TextView(this)
-        status.setTextColor(DIM)
+        status.setTextColor(SAGE)
         status.textSize = 11f
         status.gravity = Gravity.CENTER
         status.visibility = View.GONE
@@ -291,7 +291,7 @@ class RoundMouseActivity : Activity() {
         val ready = ::controller.isInitialized
         val paused = ready && controller.isUserPaused()
         val dragging = ready && controller.isDragging()
-        ring.setColor(if (connected && !paused) PURPLE else DIM)
+        ring.setColor(if (connected && !paused) AMBER else DIM)
         // Dark mouse while pressed, paused or not connected; white when ready (like WowMouse).
         val dark = fingerDown || paused || !connected || dragging
         Log.d(
@@ -375,11 +375,13 @@ class RoundMouseActivity : Activity() {
     }
 
     companion object {
-        internal val PURPLE = Color.rgb(108, 99, 255)
-        internal val PURPLE_LIGHT = Color.rgb(139, 124, 255)
-        internal val BG = Color.rgb(20, 15, 50)
-        internal val SURFACE = Color.rgb(46, 34, 110)
-        internal val DIM = Color.rgb(90, 84, 130)
+        // Shared palette of WristEyes, DropBuddy and Air Move: amber and sage on black.
+        internal val AMBER = Color.rgb(232, 165, 75)
+        internal val SAGE = Color.rgb(163, 173, 133)
+        internal val TITLE = Color.rgb(238, 235, 221)
+        internal val BG = Color.BLACK
+        internal val SURFACE = Color.rgb(32, 35, 26)
+        internal val DIM = Color.rgb(74, 80, 62)
 
         private const val TAP_MAX_MS = 450L
         private const val LONG_MS = 650L

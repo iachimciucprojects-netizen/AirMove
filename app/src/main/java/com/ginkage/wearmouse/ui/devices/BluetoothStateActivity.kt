@@ -60,13 +60,13 @@ class BluetoothStateActivity : Activity() {
 
         val spinner = ProgressBar(this)
         spinner.isIndeterminate = true
-        spinner.indeterminateTintList = ColorStateList.valueOf(DeviceColors.PURPLE_LIGHT)
+        spinner.indeterminateTintList = ColorStateList.valueOf(DeviceColors.AMBER)
         val lp = LinearLayout.LayoutParams(ui.dp(40), ui.dp(40))
         lp.topMargin = ui.dp(12)
         lp.bottomMargin = ui.dp(12)
         root.addView(spinner, lp)
 
-        root.addView(ui.text(getString(R.string.please_wait), 14f, DeviceColors.PURPLE_LIGHT, bold = false))
+        root.addView(ui.text(getString(R.string.please_wait), 14f, DeviceColors.SAGE, bold = false))
         setContentView(root)
 
         registerReceiver(

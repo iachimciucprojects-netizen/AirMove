@@ -12,8 +12,8 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.BG
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE
-import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.PURPLE_LIGHT
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.AMBER
+import com.ginkage.wearmouse.ui.round.RoundMouseActivity.Companion.SAGE
 
 /**
  * Records one scenario from [SCENARIOS]: either guided pinches (the watch buzzes, the wearer
@@ -62,7 +62,7 @@ class PinchRecordActivity : Activity() {
         big.gravity = Gravity.CENTER
         small = TextView(this)
         small.textSize = 14f
-        small.setTextColor(PURPLE_LIGHT)
+        small.setTextColor(SAGE)
         small.gravity = Gravity.CENTER
         col.addView(big)
         col.addView(small)
@@ -89,7 +89,7 @@ class PinchRecordActivity : Activity() {
         cue++
         log?.mark("CUE", cue)
         big.text = if (sc.perCue == 2) "Двойной" else "Щипок"
-        big.setTextColor(PURPLE)
+        big.setTextColor(AMBER)
         small.text = "$cue из ${sc.cues}"
         vibrator?.vibrate(VibrationEffect.createOneShot(60, VibrationEffect.DEFAULT_AMPLITUDE))
         handler.postDelayed({ big.setTextColor(Color.WHITE) }, 600)
