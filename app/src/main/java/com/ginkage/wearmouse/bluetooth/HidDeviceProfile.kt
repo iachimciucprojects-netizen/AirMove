@@ -65,6 +65,9 @@ class HidDeviceProfile internal constructor() {
             context.applicationContext, ServiceListener(), BluetoothProfile.HID_DEVICE)
     }
 
+    /** The connected profile proxy, or `null` while the service is not bound. */
+    internal fun getProxy(): BluetoothHidDevice? = service
+
     /** Close the profile service connection. */
     internal fun unregisterServiceListener() {
         service?.let {

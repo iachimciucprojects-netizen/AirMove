@@ -47,7 +47,11 @@ class WearMouseApp : Application() {
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
 
-            override fun onActivityResumed(activity: Activity) {}
+            override fun onActivityResumed(activity: Activity) {
+                // Wear OS refuses to register the HID app while we are not on screen (for
+                // example when the process starts with the display off), so retry here.
+                hidDataSender.retryRegistration()
+            }
 
             override fun onActivityPaused(activity: Activity) {}
 

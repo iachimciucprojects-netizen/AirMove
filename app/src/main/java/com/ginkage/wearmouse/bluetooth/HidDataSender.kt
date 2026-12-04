@@ -124,6 +124,19 @@ class HidDataSender private constructor(
     }
 
     /**
+     * Register the HID app again if an earlier attempt was refused. Wear OS only lets a foreground
+     * app register, so call this whenever one of our screens comes to the front.
+     */
+    fun retryRegistration() {
+        synchronized(lock) {
+            if (listeners.isEmpty() || isAppRegistered) return
+            val proxy = hidDeviceProfile.getProxy() ?: return
+            Log.i(TAG, "Registering the HID app again")
+            hidDeviceApp.registerApp(proxy)
+        }
+    }
+
+    /**
      * Check if there is any active connection present.
      *
      * @return `true` if HID Host is connected, `false` otherwise.
