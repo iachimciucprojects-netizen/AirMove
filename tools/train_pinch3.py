@@ -123,20 +123,18 @@ for n in data:
 
 
 def export(path_model, path_test):
-    """Train on everything and write the model + test vectors for PinchModel.java."""
+    """Train on everything and write the model + test vectors for PinchModel.kt."""
     X = np.vstack([d[0] for d in data.values()]); y = np.concatenate([d[1] for d in data.values()])
     w = np.where(y == 1, (y == 0).sum() / y.sum() * 0.3, 1.0)
     m = HistGradientBoostingClassifier(max_iter=250, learning_rate=0.06, max_leaf_nodes=15,
                                        l2_regularization=1.0, random_state=0).fit(X, y, sample_weight=w)
     trees = [it[0] for it in m._predictors]
-    with open(path_model, 'w') as f:
-        f.write(f'{float(np.ravel(m._baseline_prediction)[0])!r} {len(trees)}\n')
-        for tr in trees:
-            nodes = tr.nodes
-            f.write(f'{len(nodes)}\n')
-            for nd in nodes:
-                f.write(f"{int(nd['is_leaf'])} {int(nd['feature_idx'])} {float(nd['num_threshold'])!r} "
-                        f"{int(nd['left'])} {int(nd['right'])} {float(nd['value'])!r}\n")
+    # Compact binary read by PinchModel.kt (format in pinch_bin.py).
+    import pinch_bin
+    pinch_bin.write(path_model, float(np.ravel(m._baseline_prediction)[0]),
+                    [[(bool(nd['is_leaf']), int(nd['feature_idx']), float(nd['num_threshold']),
+                       int(nd['left']), int(nd['right']), float(nd['value'])) for nd in tr.nodes]
+                     for tr in trees])
     # Test vectors: raw windows (W x 12) and the expected probability.
     rng = np.random.default_rng(0)
     name = 'pinch_table_2.csv'

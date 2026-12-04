@@ -54,16 +54,21 @@
             android:foregroundServiceType="connectedDevice" />
 
         <activity
-            android:name="android.support.wearable.preference.WearablePreferenceActivity"
-            android:exported="true"
-            />
-
-        <activity
                 android:name=".ui.devices.WelcomeActivity"
                 android:exported="true"
                 android:launchMode="singleTop"
-                android:theme="@style/Theme.App.Starting" >
+                android:theme="@style/Theme.Purple" >
         </activity>
+
+        <activity
+            android:name=".ui.devices.AvailableDevicesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Purple" />
+
+        <activity
+            android:name=".ui.devices.AboutActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Purple" />
 
         <activity
             android:name=".ui.round.RoundMouseActivity"
@@ -91,24 +96,8 @@
 
         <activity
             android:name=".ui.devices.BluetoothStateActivity"
-            android:exported="true"
-            />
-
-        <activity
-            android:name=".ui.input.InputActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Purple.Modal"
-            />
-
-        <activity
-            android:name=".ui.input.CalibrationActivity"
-            android:exported="true"
-            />
-
-        <activity
-            android:name=".ui.onboarding.OnboardingActivity"
-            android:exported="true"
-            />
+            android:exported="false"
+            android:theme="@style/Theme.Purple" />
 
     </application>
 </manifest>

@@ -1,20 +1,9 @@
-# Add classes here when necessary.
-
--dontwarn android.bluetooth.**
--dontwarn sun.misc.Unsafe
--dontwarn javax.lang.model.element.Modifier
--dontwarn java.lang.ClassValue
--dontwarn org.checkerframework.checker.**
--dontwarn afu.org.checkerframework.checker.**
-
--keep class com.ginkage.wearmouse.ui.devices.AvailableDevicesFragment {}
--keep class com.ginkage.wearmouse.ui.devices.AboutFragment {}
--keep class com.ginkage.wearmouse.ui.input.InputSettingsFragment {}
-
+# Native sensor fusion: JNI looks up SensorFusionJni.onOrientation() and the field
+# "orientation" by name, so keep that class whole.
 -keepclasseswithmembers class * {
     native <methods>;
 }
+-keep class com.ginkage.wearmouse.sensors.SensorFusionJni { *; }
 
--keepclasseswithmembers class com.ginkage.wearmouse.sensors.SensorFusionJni {
-    *;
-}
+# Hidden Bluetooth APIs reached by reflection (BluetoothUtils.setScanMode).
+-dontwarn android.bluetooth.**
