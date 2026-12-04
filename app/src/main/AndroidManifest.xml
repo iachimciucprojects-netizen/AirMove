@@ -81,6 +81,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.round.DeckActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AirMove" />
+
         <activity android:name=".ui.round.IntroActivity" android:exported="false" />
         <activity android:name=".ui.round.DataCollectActivity" android:exported="false" />
         <activity android:name=".ui.round.PinchTestActivity" android:exported="false" />

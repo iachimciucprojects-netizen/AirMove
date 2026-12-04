@@ -79,6 +79,16 @@ class RoundSettingsActivity : Activity() {
         hands.addView(radioChip("Правая", hand == HandMode.RIGHT) { setHand(HandMode.RIGHT) })
         col.addView(hands)
 
+        caption("Компьютер (для кнопок)")
+        val os = settings.getInt(DeckActivity.DECK_OS)
+        val oses = LinearLayout(this)
+        oses.gravity = Gravity.CENTER
+        oses.addView(radioChip("Mac", os == DeckActivity.OS_MAC) { setOs(DeckActivity.OS_MAC) })
+        oses.addView(radioChip("Windows", os == DeckActivity.OS_WINDOWS) {
+            setOs(DeckActivity.OS_WINDOWS)
+        })
+        col.addView(oses)
+
         row("✋  Жесты", null) { open(PAGE_GESTURES, null, null) }
         toggle("Курсор мыши", SettingKey.CURSOR_ON)
         caption(withDefault("Чувствительность", settings.getInt(SettingsUtil.SENSITIVITY) == 0))
@@ -135,6 +145,11 @@ class RoundSettingsActivity : Activity() {
                 .putExtra(EXTRA_KEY, key)
                 .putExtra(EXTRA_TITLE, name)
         )
+    }
+
+    private fun setOs(os: Int) {
+        settings.putInt(DeckActivity.DECK_OS, os)
+        render()
     }
 
     private fun setHand(hand: Int) {

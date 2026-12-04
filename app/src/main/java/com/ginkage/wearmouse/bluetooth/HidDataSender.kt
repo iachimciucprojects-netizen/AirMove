@@ -198,6 +198,15 @@ class HidDataSender private constructor(
         }
     }
 
+    // Called on a worker thread.
+    fun sendConsumer(usage: Int) {
+        synchronized(lock) {
+            if (connectedDevice != null) {
+                hidDeviceApp.sendConsumer(usage)
+            }
+        }
+    }
+
     // All callbacks arrive on the main thread.
     private val profileListener: ProfileListener =
         object : ProfileListener {

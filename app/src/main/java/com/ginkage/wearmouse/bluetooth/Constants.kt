@@ -25,6 +25,7 @@ internal object Constants {
 
     const val ID_KEYBOARD: Byte = 1
     const val ID_MOUSE: Byte = 2
+    const val ID_CONSUMER: Byte = 3
     const val ID_BATTERY: Byte = 32
 
     private fun bytes(vararg values: Int) = ByteArray(values.size) { values[it].toByte() }
@@ -84,6 +85,20 @@ internal object Constants {
         0x95, 0x03, //       Report count (3)
         0x81, 0x06, //       Input (Data, Variable, Relative)
         0xC0,       //    End Collection
+        0xC0,       // End Collection
+
+        // Media keys: one 16-bit Consumer usage (play/pause, volume...), 0 = released
+        0x05, 0x0C, // Usage page (Consumer)
+        0x09, 0x01, // Usage (Consumer Control)
+        0xA1, 0x01, // Collection (Application)
+        0x85, ID_CONSUMER.toInt(), //    Report ID
+        0x15, 0x00, //    Logical minimum (0)
+        0x26, 0xFF, 0x03, // Logical maximum (1023)
+        0x19, 0x00, //    Usage minimum (0)
+        0x2A, 0xFF, 0x03, // Usage maximum (1023)
+        0x75, 0x10, //    Report size (16)
+        0x95, 0x01, //    Report count (1)
+        0x81, 0x00, //    Input (Data, Array)
         0xC0,       // End Collection
 
         // Battery

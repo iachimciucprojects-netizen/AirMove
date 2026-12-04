@@ -135,6 +135,16 @@ class RoundMouseActivity : Activity() {
         gear.contentDescription = "Настройки"
         root.addView(gear, lp)
 
+        val deck = icon(R.drawable.ic_round_deck, SAGE)
+        lp = FrameLayout.LayoutParams(
+            icon * 2, icon * 2, Gravity.START or Gravity.CENTER_VERTICAL
+        )
+        lp.leftMargin = size / 22
+        deck.setPadding(icon / 2, icon / 2, icon / 2, icon / 2)
+        deck.setOnClickListener { startActivity(Intent(this, DeckActivity::class.java)) }
+        deck.contentDescription = "Кнопки"
+        root.addView(deck, lp)
+
         mouse = ImageView(this)
         mouse.setImageResource(R.drawable.mouse_hero)
         mouse.scaleType = ImageView.ScaleType.FIT_CENTER

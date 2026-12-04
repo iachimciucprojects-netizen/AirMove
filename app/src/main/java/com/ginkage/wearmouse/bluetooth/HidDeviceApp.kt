@@ -191,6 +191,19 @@ class HidDeviceApp :
         }
     }
 
+    private val consumerReport = ByteArray(2)
+
+    /** Media key: [usage] from the Consumer page, 0 releases it. Called on a worker thread. */
+    fun sendConsumer(usage: Int) {
+        consumerReport[0] = (usage and 0xff).toByte()
+        consumerReport[1] = (usage shr 8 and 0xff).toByte()
+        val host = inputHost
+        val device = device
+        if (host != null && device != null) {
+            host.sendReport(device, Constants.ID_CONSUMER.toInt(), consumerReport)
+        }
+    }
+
     override fun sendBatteryLevel(level: Float) {
         // Store the current values in case the host will try to read them with a GET_REPORT call.
         val report = batteryReport.setValue(level)
@@ -219,6 +232,7 @@ class HidDeviceApp :
         when (id) {
             Constants.ID_KEYBOARD -> keyboardReport.getReport()
             Constants.ID_MOUSE -> mouseReport.getReport()
+            Constants.ID_CONSUMER -> consumerReport
             Constants.ID_BATTERY -> batteryReport.getReport()
             else -> {
                 Log.e(TAG, "Invalid report ID requested: $id")
