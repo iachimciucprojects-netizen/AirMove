@@ -1,3 +1,5 @@
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+
 <p align="center">
   <img src="docs/air-move-banner.svg" width="960" alt="Air Move: Your wrist is the mouse. Point. Click. Present.">
 </p>
