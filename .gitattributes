@@ -1,0 +1,2 @@
+# Headers in app/src/main/cpp are C++, not C.
+*.h linguist-language=C++
