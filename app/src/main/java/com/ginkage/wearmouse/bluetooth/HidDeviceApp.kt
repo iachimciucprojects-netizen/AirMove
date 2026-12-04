@@ -94,12 +94,41 @@ class HidDeviceApp :
     internal fun registerApp(inputHost: BluetoothProfile) {
         val host = inputHost as BluetoothHidDevice
         this.inputHost = host
+        register(host)
+        // If our previous process was killed while registered (an app update, a force stop), the
+        // Bluetooth stack can keep that stale registration and silently ignore this one. Clear it
+        // and register again when no confirmation arrives.
+        mainThreadHandler.removeCallbacks(staleRegistrationCheck)
+        mainThreadHandler.removeCallbacks(stuckCheck)
+        mainThreadHandler.postDelayed(staleRegistrationCheck, STALE_REGISTRATION_MS)
+    }
+
+    /** Called on the main thread when the Bluetooth stack keeps refusing to register us. */
+    var onRegistrationStuck: (() -> Unit)? = null
+
+    private val staleRegistrationCheck = Runnable {
+        val host = inputHost ?: return@Runnable
+        if (registered) return@Runnable
+        Log.w(TAG, "No registration callback, clearing a stale HID registration")
+        host.unregisterApp()
+        register(host)
+        mainThreadHandler.postDelayed(stuckCheck, STALE_REGISTRATION_MS)
+    }
+
+    // The stale registration sometimes never clears; only restarting Bluetooth helps then.
+    private val stuckCheck = Runnable {
+        if (inputHost != null && !registered) onRegistrationStuck?.invoke()
+    }
+
+    private fun register(host: BluetoothHidDevice) {
         host.registerApp(
             Constants.SDP_RECORD, null, Constants.QOS_OUT, Executor { it.run() }, callback)
     }
 
     /** Unregister the HID Device's SDP record. */
     internal fun unregisterApp() {
+        mainThreadHandler.removeCallbacks(staleRegistrationCheck)
+        mainThreadHandler.removeCallbacks(stuckCheck)
         if (registered) {
             inputHost?.unregisterApp()
         }
@@ -199,5 +228,6 @@ class HidDeviceApp :
 
     companion object {
         private const val TAG = "HidDeviceApp"
+        private const val STALE_REGISTRATION_MS = 1500L
     }
 }

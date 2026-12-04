@@ -25,6 +25,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.util.ArraySet
 import android.util.Log
+import android.widget.Toast
 
 /**
  * Central point for enabling the HID SDP record and sending all data.
@@ -80,6 +81,12 @@ class HidDataSender private constructor(
             }
 
             val appContext = context.applicationContext
+            hidDeviceApp.onRegistrationStuck = {
+                Toast.makeText(
+                    appContext,
+                    "Выключите и включите Bluetooth на часах",
+                    Toast.LENGTH_LONG).show()
+            }
             hidDeviceProfile.registerServiceListener(appContext, profileListener)
             hidDeviceApp.registerDeviceListener(profileListener)
             appContext.registerReceiver(
