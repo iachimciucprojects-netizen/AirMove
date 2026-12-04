@@ -6,13 +6,13 @@
 
 **Turn your Wear OS watch into a Bluetooth air mouse and presentation remote.** Point your wrist to move the cursor, tap the watch to click, or turn your palm to drag. Your computer sees a standard Bluetooth mouse and keyboard, so there’s no companion app to install.
 
-[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.2.apk) · [**Quick start**](#quick-start) · [**Report your setup**](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) · [**Star on GitHub**](https://github.com/iachimciucprojects-netizen/AirMove)
+[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.3.apk) · [**Quick start**](#quick-start) · [**Report your setup**](https://github.com/iachimciucprojects-netizen/AirMove/issues/new) · [**Star on GitHub**](https://github.com/iachimciucprojects-netizen/AirMove)
 
 **Tested setup:** TicWatch Pro 5 (Wear OS 4) + MacBook Pro. Other watch and computer combinations welcome.
 
 ## Quick start
 
-**Easiest:** [download AirMove-1.0.2.apk](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.2.apk) (0.5 MB), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run `adb install -r AirMove-1.0.2.apk`. No computer? Install it from your phone with an app such as Wear Installer or Bugjaeger. Then go to step 3.
+**Easiest:** [download AirMove-1.0.3.apk](https://github.com/iachimciucprojects-netizen/AirMove/releases/latest/download/AirMove-1.0.3.apk) (0.5 MB), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run `adb install -r AirMove-1.0.3.apk`. No computer? Install it from your phone with an app such as Wear Installer or Bugjaeger. Then go to step 3.
 
 **From source:**
 
